@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14532d">
+<title>Smart Campus Clean</title>
+<style>
+:root{--green:#166534;--green2:#15803d;--bg:#f4f8f4;--ink:#17251d;--muted:#64746a;--line:#e1e9e2;--white:#fff;--amber:#a85b08;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.top{height:68px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 5%;position:sticky;top:0;z-index:5}.brand{font-size:19px;font-weight:800;color:var(--green)}.brand span{color:#26382c}.top-right{display:flex;align-items:center;gap:12px}.wrap{max-width:1180px;margin:auto;padding:28px 20px 55px}.hidden{display:none!important}.btn{border:0;border-radius:10px;padding:11px 15px;font-weight:700}.primary{background:var(--green);color:#fff}.secondary{background:#e9f4eb;color:var(--green)}.outline{background:#fff;border:1px solid var(--line);color:var(--green)}.muted{color:var(--muted)}.small{font-size:12px;line-height:1.5}.tag{background:#e8f7eb;color:var(--green);padding:6px 10px;border-radius:30px;font-size:12px;font-weight:bold}
+.auth{min-height:calc(100vh - 130px);display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center}.hero{padding:48px;background:linear-gradient(145deg,#124b2b,#1b7840);color:#fff;border-radius:24px;min-height:470px;display:flex;flex-direction:column;justify-content:center}.hero h1{font-size:clamp(35px,5vw,57px);line-height:1.08;margin:18px 0}.hero p{font-size:17px;line-height:1.7;color:#e0f3e5}.hero .tagline{color:#bbf7d0;font-weight:bold;text-transform:uppercase;letter-spacing:1.5px;font-size:12px}.hero .chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}.chips span{border:1px solid #ffffff55;border-radius:30px;padding:9px 12px;font-size:13px}.panel,.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 25px #183c2410}.tabs{display:flex;background:#f0f5f1;padding:4px;border-radius:10px}.tabs button{flex:1;border:0;background:none;padding:11px;border-radius:8px;color:var(--muted);font-weight:bold}.tabs button.active{background:#fff;color:var(--green);box-shadow:0 2px 6px #0001}.form h2{margin:22px 0 16px}.field{display:block;font-size:13px;font-weight:bold;margin:13px 0;color:#35473a}.field input,.field select,.field textarea{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #d9e3da;border-radius:9px;background:white}.field textarea{resize:vertical}.full{width:100%;margin-top:10px}.demo{background:#f5faf6;border:1px dashed #c6ddcb;border-radius:12px;padding:13px;margin-top:20px;font-size:13px}.msg{color:var(--red);font-size:13px;min-height:18px}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:8px 0 22px}.heading h1{font-size:28px;margin:7px 0}.eyebrow{font-size:11px;letter-spacing:1.4px;color:var(--green);font-weight:bold}.profile{display:flex;align-items:center;gap:10px;background:white;padding:9px 12px;border:1px solid var(--line);border-radius:12px}.avatar{width:35px;height:35px;border-radius:50%;background:#dcfce7;color:var(--green);display:grid;place-items:center;font-weight:bold}.profile small{display:block;color:var(--muted);margin-top:3px;text-transform:capitalize}.nav{display:flex;gap:7px;overflow-x:auto;padding:3px 0 15px}.nav button{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#536258;border-radius:9px;padding:10px 13px;font-weight:bold}.nav button.active{background:var(--green);border-color:var(--green);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:15px}.stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin:7px 0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{box-shadow:none;margin-bottom:15px}.card h3{font-size:17px;margin:0 0 14px}.cardhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}.cardhead h3{margin:0}.listrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #edf1ed}.listrow:last-child{border:0}.listrow small{display:block;color:var(--muted);margin-top:4px}.status{font-size:11px;font-weight:bold;border-radius:30px;padding:5px 8px;background:#f0f3f0;color:#526057;text-transform:capitalize;white-space:nowrap}.status.full,.status.submitted{background:#fff1d8;color:#925000}.status.resolved,.status.active{background:#dcfce7;color:#166534}.status.assigned,.status.in-progress{background:#e0f2fe;color:#075985}.bin{border:1px solid var(--line);border-radius:12px;padding:14px}.binhead{display:flex;justify-content:space-between;gap:8px}.bar{height:8px;background:#edf2ed;border-radius:20px;overflow:hidden;margin:12px 0 8px}.bar span{display:block;height:100%;background:#22a052}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}.wide{grid-column:1/-1}.notice{padding:12px;background:#eff9f0;color:#28633b;border-radius:10px;font-size:13px;margin:12px 0}.empty{padding:22px;text-align:center;background:#f8faf8;border-radius:10px;color:var(--muted)}.actions{display:flex;gap:8px;flex-wrap:wrap}.mapfake{height:330px;border-radius:13px;background:linear-gradient(35deg,#e5efe5,#f4f2e7);position:relative;overflow:hidden;border:1px solid #dce7dc}.mapfake:before,.mapfake:after{content:"";position:absolute;background:#fff;opacity:.9;transform:rotate(-20deg)}.mapfake:before{width:130%;height:25px;top:48%;left:-10%}.mapfake:after{width:25px;height:140%;top:-20%;left:54%}.pin{position:absolute;z-index:1;background:#166534;color:#fff;border-radius:20px;padding:7px 9px;font-size:12px;box-shadow:0 2px 8px #0002}.pin.van{background:#b45309}.reviewstars{color:#d18a00;letter-spacing:2px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{text-align:left;padding:11px;border-bottom:1px solid #edf1ed;white-space:nowrap}th{font-size:11px;color:var(--muted);text-transform:uppercase}footer{border-top:1px solid var(--line);padding:18px 5%;color:#87948a;font-size:12px;display:flex;justify-content:space-between}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.hero{min-height:300px;padding:30px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr 1fr}}@media(max-width:520px){.wrap{padding:20px 13px 40px}.top{padding:0 14px}.brand{font-size:16px}.hero{padding:24px}.hero h1{font-size:36px}.panel{padding:17px}.heading{align-items:flex-start;flex-direction:column}.heading h1{font-size:24px}.grid3{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.wide{grid-column:auto}footer{flex-direction:column;gap:7px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">♻ <span>Smart Campus</span> Clean</div>
+  <div class="top-right"><span class="tag" id="modeTag">Demo mode</span><button class="btn outline hidden" id="logoutBtn">Log out</button></div>
+</header>
+<main class="wrap">
+<section id="authView" class="auth">
+  <div class="hero">
+    <div class="tagline">A cleaner campus starts here</div>
+    <h1>Make every corner of campus cleaner.</h1>
+    <p>Report waste, locate smart dustbins, track collection vehicles and help your college build a cleaner environment.</p>
+    <div class="chips"><span>♻ Smart bins</span><span>⌖ Van tracking</span><span>★ Student feedback</span></div>
+  </div>
+  <div class="panel">
+    <div class="tabs"><button class="active" data-tab="login">Login</button><button data-tab="register">Student registration</button></div>
+    <form id="loginForm" class="form">
+      <h2>Welcome back</h2>
+      <label class="field">College email<input id="loginEmail" type="email" required placeholder="you@college.edu"></label>
+      <label class="field">Password<input id="loginPassword" type="password" required placeholder="Password"></label>
+      <button class="btn primary full">Login</button>
+    </form>
+    <form id="registerForm" class="form hidden">
+      <h2>Create student account</h2>
+      <p class="muted small">Use your approved college email. New registrations receive Student access.</p>
+      <label class="field">Full name<input id="regName" required></label>
+      <label class="field">College email<input id="regEmail" type="email" required></label>
+      <label class="field">Department<input id="regDept" required></label>
+      <label class="field">Password<input id="regPass" type="password" minlength="8" required></label>
+      <button class="btn primary full">Register</button>
+    </form>
+    <div class="demo">
+      <b>Demo accounts</b>
+      <p class="muted">Password for all: <b>Campus123!</b></p>
+      <p class="small">student@demo.college.edu<br>admin@demo.college.edu<br>staff@demo.college.edu<br>driver@demo.college.edu</p>
+      <button class="btn secondary full" id="demoBtn">Continue as demo student</button>
+    </div>
+    <p class="msg" id="authMsg"></p>
+  </div>
+</section>
+
+<section id="appView" class="hidden">
+  <div class="heading">
+    <div><div class="eyebrow" id="roleLabel">CAMPUS PORTAL</div><h1 id="welcome">Welcome</h1><div class="muted">Let's keep your campus clean and healthy.</div></div>
+    <div class="profile"><div class="avatar" id="avatar">S</div><div><b id="profileName">Student</b><small id="profileRole">student</small></div></div>
+  </div>
+  <nav class="nav" id="nav"></nav>
+  <div id="content"></div>
+</section>
+</main>
+<footer><span>Smart Campus Clean</span><span>College waste management prototype</span></footer>
+<script>
+"use strict";
+const STORE="smartCampusCleanHTML_v1";
+const initial={
+ users:[
+  {id:"U1",name:"Campus Admin",email:"admin@demo.college.edu",password:"Campus123!",role:"admin",department:"Administration"},
+  {id:"U2",name:"Demo Student",email:"student@demo.college.edu",password:"Campus123!",role:"student",department:"Computer Engineering"},
+  {id:"U3",name:"Cleaning Staff",email:"staff@demo.college.edu",password:"Campus123!",role:"staff",department:"Housekeeping"},
+  {id:"U4",name:"Van Driver",email:"driver@demo.college.edu",password:"Campus123!",role:"driver",department:"Transport"}
+ ],
+ bins:[
+  {id:"BIN-001",name:"Main Building",department:"Main Building",fill:35,lat:18.7500,lng:73.4000},
+  {id:"BIN-002",name:"Library",department:"Library",fill:91,lat:18.7505,lng:73.4010},
+  {id:"BIN-003",name:"Canteen",department:"Canteen",fill:68,lat:18.7493,lng:73.4018},
+  {id:"BIN-004",name:"Computer Department",department:"Computer Department",fill:18,lat:18.7510,lng:73.3995}
+ ],
+ vehicles:[{id:"VAN-001",name:"Campus Collection Van",plate:"MH-00-AB-0001",lat:18.7502,lng:73.4005,active:false}],
+ complaints:[],reviews:[],tasks:[]
+};
+let db=load(),user=null,tab="overview",gpsWatch=null;
+function load(){try{return JSON.parse(localStorage.getItem(STORE))||structuredClone(initial)}catch(e){return structuredClone(initial)}}
+function save(){localStorage.setItem(STORE,JSON.stringify(db))}
+function id(prefix){return prefix+"-"+Date.now().toString(36).toUpperCase()}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showMsg(s){document.getElementById("authMsg").textContent=s}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+ document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));
+ document.getElementById("loginForm").classList.toggle("hidden",b.dataset.tab!=="login");
+ document.getElementById("registerForm").classList.toggle("hidden",b.dataset.tab!=="register");showMsg("");
+});
+function login(u){user=u;document.getElementById("authView").classList.add("hidden");document.getElementById("appView").classList.remove("hidden");document.getElementById("logoutBtn").classList.remove("hidden");document.getElementById("profileName").textContent=u.name;document.getElementById("profileRole").textContent=u.role;document.getElementById("avatar").textContent=u.name[0].toUpperCase();document.getElementById("welcome").textContent="Welcome, "+u.name.split(" ")[0];document.getElementById("roleLabel").textContent=u.role.toUpperCase()+" PORTAL";buildNav();render()}
+document.getElementById("loginForm").onsubmit=e=>{e.preventDefault();const email=document.getElementById("loginEmail").value.trim().toLowerCase(),pass=document.getElementById("loginPassword").value;const found=db.users.find(x=>x.email.toLowerCase()===email&&x.password===pass);if(!found)return showMsg("Incorrect email or password. Use a demo account.");login(found)};
+document.getElementById("registerForm").onsubmit=e=>{e.preventDefault();const name=regName.value.trim(),email=regEmail.value.trim().toLowerCase(),department=regDept.value.trim(),password=regPass.value;const domain=email.split("@")[1];if(domain!=="demo.college.edu"&&!domain.endsWith(".edu.in"))return showMsg("Use your approved college email domain. Configure your real college domain before deployment.");if(db.users.some(x=>x.email.toLowerCase()===email))return showMsg("Email already registered.");const u={id:id("USER"),name,email,password,role:"student",department};db.users.push(u);save();login(u)};
+document.getElementById("demoBtn").onclick=()=>login(db.users.find(x=>x.role==="student"));
+document.getElementById("logoutBtn").onclick=()=>{if(gpsWatch!==null)navigator.geolocation.clearWatch(gpsWatch);location.reload()};
+const roleTabs={student:["Overview","Campus map","Dustbins","Report issue","My complaints","Reviews"],admin:["Overview","Campus map","Dustbins","Complaints","Reviews","Manage"],staff:["Overview","Dustbins","Tasks","Complaints"],driver:["Overview","Campus map","Collection","Duty"]};
+function buildNav(){document.getElementById("nav").innerHTML=roleTabs[user.role].map((x,i)=>`<button class="${i===0?"active":""}" data-page="${x.toLowerCase()}">${x}</button>`).join("");document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>{tab=b.dataset.page;document.querySelectorAll("[data-page]").forEach(x=>x.classList.toggle("active",x===b));render()})}
+function stats(){return `<div class="stats"><div class="stat"><small>Smart dustbins</small><strong>${db.bins.length}</strong><small>Registered on campus</small></div><div class="stat"><small>Full / almost full</small><strong>${db.bins.filter(b=>b.fill>=61).length}</strong><small>Need attention</small></div><div class="stat"><small>Open complaints</small><strong>${db.complaints.filter(c=>c.status!=="resolved").length}</strong><small>Awaiting resolution</small></div><div class="stat"><small>Collection vans</small><strong>${db.vehicles.length}</strong><small>${db.vehicles.some(v=>v.active)?"Active":"Registered"}</small></div></div>`}
+function overview(){return `${stats()}<div class="grid2"><div class="card"><h3>Campus cleanliness snapshot</h3>${db.bins.map(b=>`<div class="listrow"><div><b>${esc(b.name)}</b><small>${b.id}</small></div><div><b>${b.fill}%</b><small>${fillStatus(b.fill)}</small></div></div>`).join("")}</div><div class="card"><h3>Quick actions</h3><div class="actions"><button class="btn primary" data-go="report issue">Report problem</button><button class="btn outline" data-go="campus map">Open campus map</button><button class="btn outline" data-go="dustbins">View dustbins</button></div><div class="notice">Scan the QR code attached to a dustbin to identify it. QR camera scanning can be connected in the next version.</div></div></div>`}
+function fillStatus(n){return n>=86?"Full":n>=61?"Almost full":n>=26?"Half full":"Empty"}
+function binsPage(){return `<div class="card"><div class="cardhead"><h3>Campus dustbins</h3><span class="tag">${db.bins.length} registered</span></div><div class="grid2">${db.bins.map(b=>`<div class="bin"><div class="binhead"><b>${esc(b.name)}</b><span class="status ${b.fill>=86?"full":"active"}">${fillStatus(b.fill)}</span></div><small class="muted">${b.id} · ${esc(b.department)}</small><div class="bar"><span style="width:${b.fill}%"></span></div><div class="listrow"><small>${b.fill}% filled</small><button class="btn secondary" onclick="binDetails('${b.id}')">QR details</button></div></div>`).join("")}</div></div>`}
+function mapPage(){const pins=db.bins.map((b,i)=>`<span class="pin" style="left:${12+(i*21)%75}%;top:${15+(i*23)%65}%">${esc(b.id)}</span>`).join("");const van=db.vehicles.map(v=>`<span class="pin van" style="left:48%;top:72%">🚛 ${esc(v.id)} ${v.active?"Live":"Offline"}</span>`).join("");return `<div class="card"><div class="cardhead"><h3>Campus map</h3><span class="tag">Illustrative map</span></div><div class="mapfake">${pins}${van}</div><p class="muted small">This visual is a prototype map. Replace with a real map provider and surveyed college coordinates for deployment.</p><div class="list">${db.bins.map(b=>`<div class="listrow"><b>${esc(b.name)}</b><span>${b.fill}% · ${fillStatus(b.fill)}</span></div>`).join("")}</div></div>`}
+function complaintForm(){return `<div class="card"><h3>Report a campus cleanliness issue</h3><form id="complaintForm" class="formgrid"><label class="field">Category<select name="category"><option>Overflowing dustbin</option><option>Garbage not collected</option><option>Bad smell</option><option>Damaged dustbin</option><option>Garbage on campus road</option><option>Other</option></select></label><label class="field">Related dustbin<select name="bin"><option value="">Not known</option>${db.bins.map(b=>`<option value="${b.id}">${b.id} - ${esc(b.name)}</option>`).join("")}</select></label><label class="field wide">Location<input name="location" placeholder="e.g. Outside library" required></label><label class="field wide">Description<textarea name="description" rows="3" required></textarea></label><label class="field wide">Photo evidence<input name="photo" type="file" accept="image/*"></label><div class="wide"><button class="btn primary">Submit complaint</button></div></form></div>`}
+function complaintList(){const rows=db.complaints.filter(c=>user.role!=="student"||c.userId===user.id);return `<div class="card"><div class="cardhead"><h3>${user.role==="student"?"My complaints":"Campus complaints"}</h3><span class="tag">${rows.length} records</span></div>${rows.length?rows.map(c=>`<div class="listrow"><div><b>${esc(c.category)}</b><small>${c.id} · ${esc(c.location)} · ${new Date(c.date).toLocaleString()}</small><small>${esc(c.description)}</small>${c.photo?`<a href="${c.photo}" target="_blank">View photo</a>`:""}</div><span class="status ${c.status}">${c.status}</span>${user.role==="admin"?`<button class="btn secondary" onclick="resolveComplaint('${c.id}')">Resolve</button>`:""}</div>`).join(""):`<div class="empty">No complaints yet.</div>`}</div>`}
+function reviewsPage(){return `<div class="card"><h3>Share your service review</h3><form id="reviewForm"><label class="field">Rating<select name="rating"><option value="5">5 - Excellent</option><option value="4">4 - Good</option><option value="3">3 - Average</option><option value="2">2 - Poor</option><option value="1">1 - Very poor</option></select></label><label class="field">Feedback<textarea name="comment" rows="3" required></textarea></label><button class="btn primary">Submit review</button></form></div><div class="card"><h3>Campus reviews</h3>${db.reviews.length?db.reviews.map(r=>`<div class="listrow"><div><b>${esc(r.name)}</b><div class="reviewstars">${"★".repeat(r.rating)}${"☆".repeat(5-r.rating)}</div><small>${esc(r.comment)}</small></div><small>${new Date(r.date).toLocaleDateString()}</small></div>`).join(""):`<div class="empty">No reviews submitted.</div>`}</div>`}
+function managePage(){return `<div class="grid2"><div class="card"><h3>Add campus dustbin</h3><form id="binForm"><label class="field">Bin name<input name="name" required></label><label class="field">Depar
